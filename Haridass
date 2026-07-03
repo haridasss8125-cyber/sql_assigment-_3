@@ -1,0 +1,34 @@
+-- Create Database
+CREATE DATABASE ShoppingDB;
+
+USE ShoppingDB;
+
+-- Create Table
+CREATE TABLE Shopping(
+    ShopCode INT,
+    ShopName VARCHAR(50),
+    ProductName VARCHAR(50),
+    Price DECIMAL(10,2)
+);
+
+-- Insert Data
+INSERT INTO Shopping VALUES
+(101,'ABC Store','Laptop',50000),
+(102,'XYZ Store','Mobile',20000),
+(103,'Fresh Mart','Keyboard',1500);
+
+-- Update product price based on product name
+UPDATE Shopping
+SET Price = 55000
+WHERE ProductName = 'Laptop';
+
+UPDATE Shopping
+SET Price = 25000
+WHERE ProductName = 'Mobile';
+
+-- Add ProductID column
+ALTER TABLE Shopping
+ADD ProductID INT;
+
+-- Display Output
+SELECT * FROM Shopping;
